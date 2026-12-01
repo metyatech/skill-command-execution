@@ -1,6 +1,6 @@
 ---
 name: command-execution
-description: Use when executing shell commands or external processes that require platform-aware procedures, federated identity handoff to a real browser session, agent-browser session retry, privilege elevation fallback paths, or destructive file deletion safety. Triggers when invariants in the `command-execution` rule module need procedural how-to detail.
+description: Use when executing shell commands or external processes that require platform-aware procedures, evidence-based sandbox route selection, scoped native approval, federated identity handoff to a real browser session, agent-browser session retry, OS-admin privilege elevation, or destructive file deletion safety. Triggers when invariants in the `command-execution` rule module need procedural how-to detail.
 ---
 
 # Command execution procedures
@@ -8,6 +8,32 @@ description: Use when executing shell commands or external processes that requir
 This skill provides procedural how-to for the invariants defined
 in the `command-execution` rule module. The rule module states
 *what* must hold; this skill states *how* to comply.
+
+## Evidence-based sandbox routing
+
+Before running a command, identify the actual sandbox backend, version, OS,
+environment, and original scoped command. For suites, include required child
+operations and inspect relevant existing capability evidence. Compare evidence
+that matches those details, then choose the route required by the global
+`command-execution` Sandbox policy. See the [README examples](README.md#evidence-based-sandbox-routing).
+
+If that policy requires native approval, request it through the configured
+platform mechanism for the **original command and working directory**, with a
+brief reason tied to the evidence. Do not substitute a standalone probe or an
+unconditional approval. Sandbox approval does not grant OS-admin rights. After
+approval, run the exact command once and verify its exit code and every
+assertion; record the route, result, and any gaps. Apply the global failure
+handling when approval is refused, unavailable, fails, or execution is partial
+or unsuccessful.
+
+## OS-admin privilege
+
+First determine that OS-admin rights are necessary for the specific operation
+and explicitly permitted. If so, use the narrowest available platform-native
+elevation for that operation only. If elevation is unavailable or fails, do
+not retry unless prerequisites have changed; report the required action and
+any safe alternative. Native sandbox approval is separate from OS-admin
+elevation.
 
 ## Federated identity flow handoff
 
@@ -40,21 +66,6 @@ When the default agent-browser session bind fails on Windows:
    surface it; do not loop indefinitely.
 4. Track every session name your task opens so you can close
    them on completion.
-
-## Privilege elevation fallback
-
-The rule module requires `sudo` first; this is the fallback
-ladder when `sudo` is unavailable:
-
-1. Try `sudo <command>` directly.
-2. If `sudo` is not on PATH, check for `gsudo` (a
-   PowerShell-friendly elevation tool) and use it if available.
-3. As a last resort, instruct the user to re-run the command in
-   an elevated terminal session.
-4. NEVER spawn a separate elevated shell window such as
-   `Start-Process -Verb RunAs` from inside an automation flow —
-   the parent loses stdout/stderr capture and exit code
-   propagation.
 
 ## Destructive PowerShell file deletion safety
 
