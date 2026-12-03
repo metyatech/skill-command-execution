@@ -67,6 +67,12 @@ When the default agent-browser session bind fails on Windows:
 4. Track every session name your task opens so you can close
    them on completion.
 
+## Windows command and script procedures
+
+For Windows console-child launches, script encoding, and junction diagnostics,
+read the relevant [Windows procedures](README.md#windows-procedures).
+Use the global command-execution safety gates regardless of the execution route.
+
 ## Destructive PowerShell file deletion safety
 
 When the rule module requires verifying the final absolute

@@ -94,6 +94,22 @@ was a separate condition. These dated results illustrate how to record evidence;
 they are not a current blanket allowlist. A newer or different environment
 requires applicable evidence.
 
+## Windows procedures
+
+- Match syntax and quoting to the actual PowerShell interpreter. For `.cmd` and
+  `.bat`, use BOM-free CRLF and the matching code page. For Windows PowerShell
+  5.1 scripts containing Japanese text, use UTF-8 with BOM.
+- For headless console children from a windowless parent, do not launch with
+  PowerShell's direct `&` invocation. Use a documented headless launch method
+  and verify the actual launch.
+- For MXC junction failures, `fs.symlinkSync(target, link, 'junction')` creates
+  a junction; it is not a native symlink-privilege probe. Distinguish sandbox
+  capability failures from genuine OS privilege limits using the global
+  approval policy. Redirected `%TEMP%` and `%LOCALAPPDATA%` do not prove a host
+  capability failure.
+- For deletion, use the skill's path-resolution, attribute-normalization and
+  PowerShell/.NET deletion procedures; verify the intended target and result.
+
 ## Relationship to rules
 
 This skill MUST NOT duplicate the invariants in the
